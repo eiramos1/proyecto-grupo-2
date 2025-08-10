@@ -1,0 +1,186 @@
+ /* Estilos generales */
+
+:root {
+  --color-principal: #b62020;
+  --color-secundario: #000000;
+  --color-fondo: #ffffff;
+  --color-claro: #b6e6ee;
+  --color-texto: #000000;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+}
+
+/* HEADER y NAV */
+header {
+  background-color: var(--color-principal);
+  color: rgb(255, 255, 255);
+  padding: 1rem 2rem;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+nav h1 {
+  font-size: 1.5rem;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+}
+
+nav a {
+  color: rgb(255, 255, 255);
+  text-decoration: none;
+  padding: 0.5rem;
+}
+
+nav a.activo, nav a:hover {
+  background-color: var(--color-secundario);
+  border-radius: 4px;
+}
+
+/* SECCIONES GENERALES */
+main {
+  padding: 2rem;
+}
+
+section {
+  margin-bottom: 3rem;
+}
+
+h2, h3 {
+  color: var(--color-principal);
+  margin-bottom: 1rem;
+}
+
+.tarjetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.tarjeta {
+  background-color: var(--color-claro);
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(179, 179, 179, 0.1);
+  padding: 1rem;
+  max-width: 300px;
+  flex: 1;
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-5px);
+}
+
+.tarjeta img {
+  max-width: 100%;
+  border-radius: 4px;
+}
+
+/* Botones */
+.btn {
+    display: inline-block;
+    background-color: #1752d1;
+    color: #ffffff;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover, .btn:hover {
+  background-color: #000000;
+
+}
+
+/* Sección Hero (Página de Inicio) */
+.hero {
+    background-color: #b6e6ee;
+    text-align: center;
+    padding: 80px 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    }
+    
+/* FORMULARIO DE CONTACTO */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 500px;
+}
+
+form input, form textarea, form select {
+  padding: 0.7rem;
+  border: 1px solid #ffffff;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+form label {
+  font-weight: 600;
+}
+
+/* BARRA DE FILTRO Y BUSCADOR */
+.filtro-busqueda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.filtro-busqueda input,
+.filtro-busqueda select {
+  padding: 0.5rem;
+  font-size: 1rem;
+}
+
+/* FOOTER */
+footer {
+  background-color: var(--color-principal);
+  color: rgb(255, 255, 255);
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .tarjetas {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .filtro-busqueda {
+    flex-direction: column;
+  }
+
+  form {
+    width: 100%;
+  }
+}

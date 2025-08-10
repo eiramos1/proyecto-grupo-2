@@ -1,0 +1,140 @@
+<!-- Áreas-de-desarrollo.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicios | Carrera de Diseño Gráfico</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <h1>Carrera de Diseño Gráfico</h1>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="áreas-de-desarrollo.html">Áreas de desarrollo</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <title>Búsqueda con Descripción Automática</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        #buscador {
+            padding: 8px;
+            width: 300px;
+            margin-bottom: 10px;
+            border: 1px solid #000000;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            padding: 8px;
+            border-bottom: 1px solid #000000;
+            cursor: pointer;
+        }
+
+        li.oculto {
+            display: none;
+        }
+        #descripcion {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            display: none;
+            background-color: #fafafa;
+        }
+            #descripcion img {
+          max-width: 300px;
+          display: block;
+          margin-top: 10px;
+      }
+    </style>
+</head>
+<body>
+
+    <input type="text" id="buscador" placeholder="Buscar...">
+
+    <ul id="lista">
+      <li data-info="Se enfoca en el diseño de interfaces y experiencia de usuario para sitios web y aplicaciones móviles." data-img="web.jpg">Diseño web</li>
+      <li data-info="Se centra en la maquetación y diseño de publicaciones impresas y digitales, como libros, revistas, periódicos, catálogos, etc." data-img="edi ll.jpg">Diseño editorial</li>
+      <li data-info="Se especializa en la creación y manipulación de tipografías, buscando la legibilidad y estética visual del texto." data-img="tipogra.jpg">Diseño tipográfico</li>
+      <li data-info="Se dedica a la creación de imágenes visuales para diversos fines, como libros, revistas, publicidad, etc." data-img="Ilustracion.jpg">Diseño de Ilustración</li>
+      <li data-info="El diseño publicitario es la rama del diseño gráfico que se apoya en el marketing para comercializar. Su objetivo es llamar la atención y persuadir." data-img="publicitario.jpg">Diseño publicitario</li>
+      <li data-info="Todas las empresas que quieran destacar necesitan un manual de identidad corporativa: logo, merchandising y colores corporativos." data-img="identidad-corporativa.jpg">Diseño de identidad corporativa</li>
+      <li data-info="Crea esquemas, planos, mapas, organigramas y materiales didácticos visuales para facilitar el aprendizaje." data-img="tecnico.jpg">Diseño técnico o educativo</li>
+      <li data-info="Aplica elementos visuales y auditivos para la creación de videos, animaciones y presentaciones." data-img="multimedia.jpg">Diseño Multimedia</li>
+  </ul>
+
+    <div id="descripcion"></div>
+
+  <script>
+      const buscador = document.getElementById('buscador');
+      const elementos = document.querySelectorAll('#lista li');
+      const descripcion = document.getElementById('descripcion');
+
+      function mostrarDescripcion(nombre, info, img) {
+          descripcion.innerHTML = `<h3>${nombre}</h3><p>${info}</p>`;
+          if (img) {
+              descripcion.innerHTML += `<img src="${img}" alt="${nombre}">`;
+          }
+          descripcion.style.display = 'block';
+      }
+
+      buscador.addEventListener('keyup', () => {
+          let texto = buscador.value.toLowerCase();
+          let visibles = [];
+
+          elementos.forEach(item => {
+              let contenido = item.textContent.toLowerCase();
+              if (contenido.includes(texto)) {
+                  item.classList.remove('oculto');
+                  visibles.push(item);
+              } else {
+                  item.classList.add('oculto');
+              }
+          });
+
+          if (visibles.length === 1) {
+              let nombre = visibles[0].textContent;
+              let info = visibles[0].getAttribute('data-info');
+              let img = visibles[0].getAttribute('data-img');
+              mostrarDescripcion(nombre, info, img);
+          } else {
+              descripcion.style.display = 'none';
+          }
+      });
+
+      elementos.forEach(item => {
+          item.addEventListener('click', () => {
+              let nombre = item.textContent;
+              let info = item.getAttribute('data-info');
+              let img = item.getAttribute('data-img');
+              mostrarDescripcion(nombre, info, img);
+          });
+        });
+    </script>
+
+    <section class="áreas de desarrollo." id="áreas-de-desarrollo.">
+      <!-- Servicios se insertarán dinámicamente con JavaScript -->
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Carrera de Diseño Gráfico Laboratorio de Diseño Web ll </p>
+  </footer>
+
+  
+
+  <script src="script.js"></script>
+</body>
+</html>
